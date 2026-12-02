@@ -1,0 +1,36 @@
+# DotSIP documentation
+
+Rules and contracts for an AI agent that sets up DotSIP and for the programs it writes: the JSON an outside program sends or receives, the order of a working setup, and the checks that prove it works. The binary does not include the program source. Shop pages are not this folder.
+
+A configuring agent reads [agent-handbook.md](agent-handbook.md) first, then [first-line.md](first-line.md), [agent-prompt.md](agent-prompt.md), [ending-a-call.md](ending-a-call.md) and [call-flow.md](call-flow.md), then this table, [api-server.md](api-server.md), and [api-client.md](api-client.md). For a call center or a dialer, read [call-center-guide.md](call-center-guide.md) first, then [call-control.md](call-control.md).
+
+| Document | Subject |
+| --- | --- |
+| [agent-handbook.md](agent-handbook.md) | **Start here.** For an AI agent with only the binaries: the four connections, how DotSIP calls your endpoints over HTTP and WebSocket, building a line through the API only, the checklist before the first call and the check after it, what only the admin can change, what must never be done |
+| [first-line.md](first-line.md) | One complete working setup to copy, verified on real calls: a real number (a provider's number or a GSM gateway) answered by a live agent with one tool, that hangs up by itself. The route endpoint, the tool endpoint, every API request in order with its answer, the checks, and the same line with ElevenLabs, Gemini and Grok |
+| [agent-prompt.md](agent-prompt.md) | The agent prompt. **The prompt to start with**: a short prompt that describes the job and says nothing about the end, the same for every voice provider, verified on real calls with all five arrangements. The optional longer prompts that spell the ending out, one per arrangement. What to write, and which `{{TOKEN}}` is filled in which field |
+| [ending-a-call.md](ending-a-call.md) | How an agent hangs up: the steps, who calls `end_call` in each voice arrangement, what carries the ending and what real calls verified, the optional longer prompts, what DotSIP adds for Grok, the wordings that failed, the description of the tool `end_call`, the ElevenLabs set-up, how to check an ending in the call history, your own endpoint for `end_call` |
+| [call-flow.md](call-flow.md) | Voice model and text model, what each one receives, the other voice providers, tool delivery `all` or `open`, the farewell cap, and the built-in prompts |
+| [voice-providers.md](voice-providers.md) | Who speaks on the call: OpenAI, ElevenLabs, Google Gemini Live or xAI Grok Voice, the ElevenLabs modes direct and delegate, where each key is stored, what an empty language means per provider, every field of `voice_config` with the `400` texts, set-up in the admin click by click and through the API, what to do when it does not work |
+| [tools-for-agents.md](tools-for-agents.md) | Step by step: create tools, rights, an agent, a route, and an endpoint. Hanging up. Transfer, queue and callback from a tool answer. When a second router is useful, and why its URL is not called on a live call |
+| [tool-parameters.md](tool-parameters.md) | Parameters JSON: why every field is required, how to write each description, and what the session rejects |
+| [tool-call.md](tool-call.md) | `dotsip.tool-call`, `do` transfer, queue, and callback, and `x-dotsip-wait` |
+| [tool-router.md](tool-router.md) | Built-in tool selection, and the JSON for an external tool router |
+| [route-decision.md](route-decision.md) | `dotsip.route` request, version 1 and version 2 responses, every command, and the callbacks those commands post |
+| [call-personalization.md](call-personalization.md) | Per caller: the route reply appends a prompt and a right onto the agent for that call only. Recipe: a dropped call continues with the previous conversation as context |
+| [json-messages.md](json-messages.md) | Every JSON DotSIP posts or accepts on a call: inbound route, tool call, tool result commands, and the callbacks those commands post |
+| [combinations.md](combinations.md) | What may be combined on one route reply, one tool reply, and one originate, and which combinations stop the call |
+| [scenarios.md](scenarios.md) | Complete setups: a desk, a known caller, an office line with a menu, a queue, a callback, an outbound call, two agents, and how to combine them |
+| [api-server.md](api-server.md) | The HTTP server you write. DotSIP calls it for the route, the tools, and the callbacks |
+| [api-client.md](api-client.md) | The program you write that calls DotSIP: routes, tools, model keys, agents, SIP accounts, extensions, groups, and calls |
+| [integration-api.md](integration-api.md) | For an external application: plain HTTP on the API-key port, the copied secret, scopes, originate, extensions and what to enter in a softphone, catalog CRUD, models and their keys, call history, settings |
+| [system-api.md](system-api.md) | The rest of what the admin sets, over the same API: SIP settings, both firewalls, languages, built-in prompts, web port and logging, a SIP account test, finished recordings as files, and `GET /v1`, the list of every path. What stays manual (admin users, API keys, license) and how errors are reported |
+| [call-center-guide.md](call-center-guide.md) | Read first when the task has agents who phone customers. How a call center works on DotSIP, in plain words: the agent's room, manual and automatic dialing, what to do with each unanswered call, supervisor, hold, sounds, the event loop, and what to ask the owner |
+| [call-control.md](call-control.md) | Live calls, rooms, and the event log: list and end calls, put calls in a room, listen and whisper, read what happened and why a call failed. The WebSocket, protection against calling twice, what survives a restart, limits |
+| [call-recording.md](call-recording.md) | Call center recording: one file per customer, the agent's whole shift, pause for card numbers, folders, WAV formats, the ffmpeg command after a recording |
+| [recording.md](recording.md) | Recording of an AI agent's call: global folder and the `recording` object, including `overwriteglobal`. For a call center use [call-recording.md](call-recording.md) |
+| [call-transcription.md](call-transcription.md) | Live transcription: what both sides say as text while the call runs, for a room or for one call, the events, text in progress on the WebSocket, the transcript, scopes, limits. A complete recipe: an incoming call connected to a softphone, both sides transcribed. The base of hints for call-center agents |
+| [case-studies.md](case-studies.md) | Problems that happened: symptom, the log line or the history that identifies it, cause and fix. Read it before you write a route endpoint, an agent prompt, or a program that connects callers to phones |
+| [sqlite-for-agents.md](sqlite-for-agents.md) | For an AI agent: SQLite tables and the inserts that create a route, a SIP account, an extension, a group, a tool, and an agent. No secret store. Only when no API key exists yet |
+| [language-pack.md](language-pack.md) | JSON uploaded as a language into SQLite |
+| [third-party-notices.md](third-party-notices.md) | Licenses of code built into DotSIP: Mbed TLS (Apache 2.0) in the SIP helper |
